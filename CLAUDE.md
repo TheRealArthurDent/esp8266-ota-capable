@@ -17,10 +17,16 @@ PlatformIO and the Arduino framework, and kept buildable in the Arduino IDE.
 This repo is a copy of upstream plus the OTA functionality. Almost everything
 (tooling, CI, guardrails, skills, most of `src/` and `include/`) comes from
 upstream and is changed there, not here. `loop()` blocks for a whole 5 s LED
-cycle, so `ArduinoOTA.handle()` runs only once per cycle; upstream's #190
+cycle, so `ArduinoOTA.handle()` runs only once per cycle; upstream's #5
 makes `loop()` non-blocking, and this repo gets that with an upstream merge.
 Check open issues before changing an affected area, and reference them in
 commits.
+
+The repo was recreated on 2026-12-12 with a cleaned history (no private e-mail
+addresses). Issues and PRs from before that live in the private
+`TheRealArthurDent/esp8266-ota-capable-archive`; old numbers in commit messages, comments and
+docs point there. Never push from a clone made before that date: it would
+bring back the old history.
 
 ## Upstream merges
 
@@ -163,7 +169,7 @@ suppression check, the `guard.sh` tests).
 
 - Commit messages: [Conventional Commits](https://www.conventionalcommits.org/)
   (`feat:`, `fix:`, `docs:`, `style:`, `refactor:`, `perf:`, `test:`, `build:`,
-  `ci:`, `chore:`, `revert:`), referencing issues (`Refs #139`).
+  `ci:`, `chore:`, `revert:`), referencing issues (`Refs #1`).
 - Work on feature branches; `main` is the default branch and the
   `no-commit-to-branch` pre-commit hook blocks commits to it.
 - C++ formatting follows `.clang-format` (Allman braces, 2-space indent, no
@@ -266,7 +272,8 @@ there with every change to `guard.sh`.
   `OtaHandler` singleton that `WifiConnection` keeps.
 - `WifiDependent` callbacks run in the SDK's system context and must return
   quickly: `OtaHandler` only sets a flag there, and `handleUpload()` in
-  `loop()` starts ArduinoOTA, once, since it survives reconnects (#139).
+  `loop()` starts ArduinoOTA, once, since it survives reconnects
+  (esp8266-ota-capable-archive#139).
 
 ## Working with the user
 

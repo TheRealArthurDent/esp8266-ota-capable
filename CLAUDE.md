@@ -185,7 +185,7 @@ suppression check, the `guard.sh` tests).
   `\c`), as the existing headers do.
 - Dependencies (GitHub Actions, Python packages, pre-commit hooks) are pinned
   and updated by Renovate; keep them pinned. Renovate runs as the
-  `P4ranoidAndroid` account. Its minor/patch/pin/digest PRs carry the
+  `smarthome-renovate[bot]` GitHub App. Its minor/patch/pin/digest PRs carry the
   `auto-merge` label: `renovate-approve.yaml` approves them (`main` requires a
   review) and GitHub auto-merge, enabled by Renovate, merges them once the
   required checks are green. Majors, PlatformIO and the ESP8266 platform/core
